@@ -18,6 +18,11 @@ import { createProxyServer } from "@/utils/worker";
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 
+// ONNX Runtime reports warnings (e.g. nodes that fall back from WebGPU to CPU) through console.error.
+// Only surface actual errors: `logLevel` covers the runtime environment, `logSeverityLevel` each session.
+env.backends.onnx.logLevel = "error";
+const sessionOptions = { logSeverityLevel: 3 } as const;
+
 type Device = "webgpu" | "wasm";
 type OnLoading = (info: ProgressInfo) => void;
 
@@ -80,10 +85,13 @@ const removeBackgroundModel = createLazyModel(
     const name = "briaai/RMBG-1.4";
     const [model, processor] = await Promise.all([
       AutoModel.from_pretrained(name, {
-        config: new PretrainedConfig({ model_type: "custom" }),
+        // RMBG-1.4 is an IS-Net model. "isnet" is a known custom architecture in transformers.js, so it loads
+        // through the same base PreTrainedModel as before, without the "Unknown model class" warning.
+        config: new PretrainedConfig({ model_type: "isnet" }),
         device,
         // Quantized weights are not well supported on WebGPU, so use full precision there.
         dtype: device === "webgpu" ? "fp32" : "q8",
+        session_options: sessionOptions,
       }),
       // The preprocessor config is read from the repo (v3 no longer accepts an inline `config` here).
       AutoProcessor.from_pretrained(name),
@@ -96,6 +104,7 @@ const objectDetectionModel = createLazyModel((device, onLoading) =>
   pipeline("object-detection", "Xenova/detr-resnet-50", {
     device,
     dtype: "fp32",
+    session_options: sessionOptions,
     progress_callback: onLoading,
   }),
 );

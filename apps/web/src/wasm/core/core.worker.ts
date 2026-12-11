@@ -28,4 +28,4 @@ const coreServer = {
 };
 
 export type CoreApi = typeof coreServer;
-createProxyServer(self, coreServer, () => init(coreUrl));
+createProxyServer(self, coreServer, () => init({ module_or_path: coreUrl }));
