@@ -20,3 +20,6 @@ node_modules
 
 .env
 .env.local
+
+# Cloudflare wrangler local state
+.wrangler

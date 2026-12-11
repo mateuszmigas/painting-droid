@@ -7,6 +7,8 @@
     "dev:desktop": "pnpm --filter @painting-droid/desktop run dev",
     "build:web": "pnpm --filter @painting-droid/web run build",
     "build:web:docker": "docker build -t mateuszmigas/painting-droid .",
+    "preview:web:cloudflare": "wrangler dev",
+    "deploy:web:cloudflare": "wrangler deploy",
     "build:desktop": "pnpm --filter @painting-droid/desktop run build",
     "build:core": "pnpm --filter @painting-droid/core run build",
     "validate": "pnpm format-and-lint && pnpm check-types",
@@ -23,6 +25,7 @@
     "pnpm": ">=3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.10",
+    "wrangler": "4.173.1"
   }
 }

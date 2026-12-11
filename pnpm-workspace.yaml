@@ -8,3 +8,4 @@ allowBuilds:
   protobufjs: true
   sharp: true
   wasm-pack: true
+  workerd: true
