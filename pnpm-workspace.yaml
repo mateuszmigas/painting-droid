@@ -1,3 +1,9 @@
 packages:
   - "core"
   - "apps/*"
+
+allowBuilds:
+  esbuild: true
+  protobufjs: true
+  sharp: true
+  wasm-pack: true
