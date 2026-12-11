@@ -1,6 +1,6 @@
 import path from "node:path";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defaultClientConditions, defineConfig } from "vite";
 import solidPlugin from "vite-plugin-solid";
 import packageJson from "../../package.json" with { type: "json" };
 
@@ -43,6 +43,9 @@ export default defineConfig(async (configEnv) => ({
     watch: {},
   },
   resolve: {
+    // Use the onnxruntime-web build that loads its wasm from `env.backends.onnx.wasm.wasmPaths`
+    // (set by transformers.js) instead of bundling a ~21 MB wasm file into the app.
+    conditions: [...defaultClientConditions, "onnxruntime-web-use-extern-wasm"],
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
     },

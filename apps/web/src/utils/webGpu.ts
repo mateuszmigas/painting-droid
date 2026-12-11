@@ -13,6 +13,14 @@ export const requestDevice = async () => {
   return adapter.requestDevice();
 };
 
+export const isWebGpuAvailable = async () => {
+  try {
+    return !!navigator.gpu && !!(await navigator.gpu.requestAdapter());
+  } catch {
+    return false;
+  }
+};
+
 type CreateComputePipelineOptions = {
   name: string;
   code: string;
