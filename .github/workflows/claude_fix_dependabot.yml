@@ -80,6 +80,9 @@ jobs:
           # `claude setup-token` and store it as the CLAUDE_CODE_OAUTH_TOKEN secret.
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # The triggering run's actor is Dependabot; the action refuses bot actors
+          # unless they are listed here.
+          allowed_bots: "dependabot[bot]"
           prompt: |
             You are fixing a failing Dependabot dependency-bump PR (#${{ steps.pr.outputs.number }}).
             The branch is already checked out. CI runs `pnpm validate` (unit tests, TypeScript
@@ -95,4 +98,8 @@ jobs:
                to the new versions, not revert Dependabot's work.
             5. Commit the fixes to the current branch and push. If validation already passes
                with no changes, do nothing.
-          claude_args: "--max-turns 40"
+          # With allowed_bots set the action runs in the default permission mode, which
+          # denies any tool call no rule covers, so allow what the repair needs.
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Edit,MultiEdit,Write,Glob,Grep,Bash(pnpm:*),Bash(git:*)"
