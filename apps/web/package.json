@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",
+    "@huggingface/transformers": "^3.8.1",
     "@radix-ui/react-alert-dialog": "^1.2.4",
     "@radix-ui/react-aspect-ratio": "^1.2.3",
     "@radix-ui/react-context-menu": "^2.4.4",
@@ -42,7 +43,6 @@
     "@tauri-apps/plugin-process": "2.4.0",
     "@tauri-apps/plugin-updater": "2.14.1",
     "@webgpu/types": "^0.1.74",
-    "@xenova/transformers": "^2.17.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
