@@ -57,7 +57,7 @@
     "react-hook-form": "^7.93.0",
     "react-markdown": "^10.1.0",
     "react-resizable-panels": "^4.27.2",
-    "solid-js": "^1.9.20",
+    "solid-js": "^2.0.5",
     "solid-transition-group": "^0.3.0",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
