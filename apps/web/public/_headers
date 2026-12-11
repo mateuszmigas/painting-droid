@@ -1,0 +1,4 @@
+# Response headers for Cloudflare Workers static assets (see wrangler.jsonc at the repo root).
+# Vite fingerprints everything under /assets, so those files never change and can be cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

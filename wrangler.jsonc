@@ -1,0 +1,16 @@
+// Cloudflare Workers config for the web app (paintingdroid.com).
+// Static assets only: there is no Worker script, Cloudflare serves the Vite build output directly.
+// Workers Builds runs from the repo root: build with `pnpm build:web`, deploy with `npx wrangler deploy`.
+// Response headers live in apps/web/public/_headers (copied into the build output by Vite).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "painting-droid",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./apps/web/dist",
+    // Paths without a matching file get index.html with a 200 instead of a 404.
+    "not_found_handling": "single-page-application"
+  },
+  // Required (even empty) for `wrangler preview`, which Workers Builds runs for non-production branches.
+  "previews": {}
+}
