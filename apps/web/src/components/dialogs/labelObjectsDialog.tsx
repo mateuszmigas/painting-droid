@@ -20,7 +20,6 @@ const getColor = (index: number) => markerColors[index % markerColors.length];
 const translations = getTranslations();
 
 const applyResultToImage = (imageData: ImageCompressedData, result: ObjectDetectionResult[]) => {
-  // biome-ignore lint/correctness/useHookAtTopLevel: checked
   return ImageProcessor.fromCompressedData(imageData)
     .useContext(async (context) => {
       context.lineWidth = 4;

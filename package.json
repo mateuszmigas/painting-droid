@@ -23,11 +23,6 @@
     "pnpm": ">=3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "rollup": "4.43.0"
-    }
+    "@biomejs/biome": "2.6.10"
   }
 }
