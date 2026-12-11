@@ -8,6 +8,12 @@ updates:
       all-deps:
         patterns:
           - "*"
+    ignore:
+      # Solid 2 is not supported yet by the stable vite-plugin-solid (2.11.x) and
+      # solid-transition-group (0.3.x), which both require solid-js ^1.
+      # Remove this once both ship stable Solid 2 support.
+      - dependency-name: "solid-js"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "cargo"
     directory: "/apps/desktop"
     schedule:
