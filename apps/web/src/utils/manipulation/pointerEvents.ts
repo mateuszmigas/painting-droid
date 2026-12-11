@@ -56,8 +56,9 @@ export const subscribeToPointerEvents = (
       y: event.offsetY,
     });
   };
+  // Don't preventDefault here: react-resizable-panels ignores prevented pointermove events,
+  // which would stop panel separators from being dragged across the canvas.
   const pointerMove = (event: PointerEvent) => {
-    event.preventDefault();
     onPointerMove({
       x: event.offsetX,
       y: event.offsetY,
