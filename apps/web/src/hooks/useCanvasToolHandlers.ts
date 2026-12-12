@@ -6,7 +6,7 @@ import { activeWorkspaceCanvasDataSelector } from "@/store/workspacesStore";
 import type { CanvasToolId } from "@/tools";
 import { canvasToolsMetadata } from "@/tools";
 import type { CanvasToolResult } from "@/tools/canvasTool";
-import { restoreContextFromCompressed } from "@/utils/canvas";
+import { captureContext, restoreContextFromCompressed } from "@/utils/canvas";
 import { ImageProcessor } from "@/utils/imageProcessor";
 import { useCanvasActionDispatcher } from "./useCanvasActionDispatcher";
 import { useStableCallback } from "./useStableCallback";
@@ -45,7 +45,7 @@ export const useCanvasToolHandlers = () => {
     if (bitmapContextChanged) {
       const activeLayer = layers[activeLayerIndex];
       const { name, icon } = canvasToolsMetadata[toolId!];
-      const { data, width, height } = await ImageProcessor.fromExistingContext(context.bitmap).toCompressed();
+      const { data, width, height } = await captureContext(context.bitmap);
 
       const layerData =
         !activeLayer.visible && activeLayer.data

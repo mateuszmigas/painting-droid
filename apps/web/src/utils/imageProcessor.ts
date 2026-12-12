@@ -15,10 +15,6 @@ export class ImageProcessor {
     });
   }
 
-  public static fromExistingContext(context: CanvasBitmapContext) {
-    return new ImageProcessor(() => Promise.resolve(context));
-  }
-
   public static fromClonedContext(context: CanvasBitmapContext) {
     return new ImageProcessor(async () => {
       const { width, height } = context.canvas;
