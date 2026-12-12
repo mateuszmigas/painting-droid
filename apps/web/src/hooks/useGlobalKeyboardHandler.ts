@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { type CommandId, commands, type ExecuteCommand } from "@/commands";
+import { isTextInput } from "@/utils/dom";
 import { eventToKeyGesture, keyGestureToString } from "@/utils/keyGesture";
 
 export const useGlobalKeyboardHandler = (executeCommand: ExecuteCommand) => {
@@ -14,7 +15,13 @@ export const useGlobalKeyboardHandler = (executeCommand: ExecuteCommand) => {
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      const keyGestureString = keyGestureToString(eventToKeyGesture(e));
+      const keyGesture = eventToKeyGesture(e);
+
+      if (!keyGesture.ctrl && !keyGesture.meta && isTextInput(e.target)) {
+        return;
+      }
+
+      const keyGestureString = keyGestureToString(keyGesture);
       const commandId = commandByKeyGesture.get(keyGestureString);
 
       if (commandId) {
