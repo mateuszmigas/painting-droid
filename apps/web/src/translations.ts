@@ -337,6 +337,7 @@ This action cannot be undone.`,
     pasteImage: "Paste Image",
     copyImage: "Copy Image",
     cutImage: "Cut Image",
+    clearSelectedArea: "Clear Selected Area",
     checkForUpdate: "Check for Update",
     dropFiles: {
       createNewWorkspace: "Create New Workspace",

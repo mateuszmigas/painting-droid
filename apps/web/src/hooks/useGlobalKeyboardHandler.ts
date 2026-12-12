@@ -1,13 +1,16 @@
 import { useEffect, useMemo } from "react";
 import { type CommandId, commands, type ExecuteCommand } from "@/commands";
-import { isTextInput } from "@/utils/dom";
-import { eventToKeyGesture, keyGestureToString } from "@/utils/keyGesture";
+import { isTypingArea } from "@/utils/keyboardEventTarget";
+import { eventToKeyGesture, hasCommandModifier, keyGestureToString } from "@/utils/keyGesture";
 
 export const useGlobalKeyboardHandler = (executeCommand: ExecuteCommand) => {
   const commandByKeyGesture = useMemo(() => {
     return Object.values(commands).reduce((map, command) => {
       if (command.defaultKeyGesture) {
         map.set(keyGestureToString(command.defaultKeyGesture), command.id);
+      }
+      if (command.alternativeKeyGesture) {
+        map.set(keyGestureToString(command.alternativeKeyGesture), command.id);
       }
       return map;
     }, new Map<string, CommandId>());
@@ -17,7 +20,7 @@ export const useGlobalKeyboardHandler = (executeCommand: ExecuteCommand) => {
     const handler = (e: KeyboardEvent) => {
       const keyGesture = eventToKeyGesture(e);
 
-      if (!keyGesture.ctrl && !keyGesture.meta && isTextInput(e.target)) {
+      if (!hasCommandModifier(keyGesture) && isTypingArea(e.target)) {
         return;
       }
 

@@ -90,14 +90,30 @@ test.describe("tool size shortcut", () => {
     expect(Math.abs(bothStrokes - firstStroke - 20)).toBeLessThanOrEqual(1);
   });
 
-  test("does not fire while typing", async ({ page }) => {
+  test("does not fire while typing in the color picker", async ({ page }) => {
     const app = await TestApp.from(page);
     await app.selectTool("brush");
     await setting(page, "color").click();
-    const input = page.getByTestId(testIds.colorPickerHexInput);
-    await input.focus();
+    await page.getByTestId(testIds.colorPickerHexInput).focus();
     await page.keyboard.press("]");
     await page.keyboard.press("]");
+    await expect(setting(page, "size")).toHaveText("3px");
+  });
+
+  test("does not fire while typing in the chat", async ({ page }) => {
+    await page.addInitScript(() => {
+      const userModels = [{ id: "1", type: "ollama/llava", display: "Chat model" }];
+      localStorage.setItem("settings", JSON.stringify({ state: { userModels }, version: 6 }));
+    });
+    const app = await TestApp.from(page);
+    await app.selectTool("brush");
+    await page.getByTitle("Open Chat").click();
+    const input = page.getByRole("dialog").getByRole("textbox");
+    await input.click();
+    await page.keyboard.type("a[0]]");
+    await expect(input).toHaveValue("a[0]]");
+    // AltGr+9 on a German keyboard is reported as Ctrl+Alt on Windows
+    await input.dispatchEvent("keydown", { key: "]", ctrlKey: true, altKey: true, bubbles: true });
     await expect(setting(page, "size")).toHaveText("3px");
   });
 });

@@ -1,6 +1,7 @@
 import { command as addLayer } from "./addLayer";
 import { command as checkForUpdate } from "./checkForUpdate";
 import { command as clearActiveWorkspace } from "./clearActiveWorkspace";
+import { command as clearSelectedArea } from "./clearSelectedArea";
 import { command as closeActiveWorkspace } from "./closeActiveWorkspace";
 import { command as copyImage } from "./copyImage";
 import { command as createActiveWorkspace } from "./createActiveWorkspace";
@@ -68,6 +69,7 @@ export const commands = {
   copyImage,
   pasteImage,
   cutImage,
+  clearSelectedArea,
   checkForUpdate,
   openCropCanvasDialog,
   openResizeCanvasDialog,

@@ -30,8 +30,11 @@ jobs:
       - name: Install packages
         run: pnpm install --prefer-offline
 
-      - name: Run unit tests, typescript checks and linting
+      - name: Run linting and typescript checks
         run: pnpm validate
+
+      - name: Run unit tests
+        run: pnpm --filter @painting-droid/web test:unit
 
   e2e-tests:
     timeout-minutes: 60
