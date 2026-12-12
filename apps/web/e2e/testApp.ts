@@ -20,6 +20,22 @@ export class TestApp {
     return Buffer.from(base64Data, "base64");
   }
 
+  async getLayerPixel(position: { x: number; y: number }, index = 0) {
+    const canvas = await this.page.getByTestId(testIds.canvasLayer(index));
+    return canvas.evaluate((node: HTMLCanvasElement, { x, y }) => {
+      // read from a copy, the layer canvas can have a context of a different type
+      const copy = document.createElement("canvas");
+      copy.width = node.width;
+      copy.height = node.height;
+      const context = copy.getContext("2d")!;
+      context.drawImage(node, 0, 0);
+      const { left, top, width, height } = node.getBoundingClientRect();
+      const pixelX = Math.floor(((x - left) / width) * node.width);
+      const pixelY = Math.floor(((y - top) / height) * node.height);
+      return Array.from(context.getImageData(pixelX, pixelY, 1, 1).data);
+    }, position);
+  }
+
   async getLayerCanvasBoundingBox(index: number) {
     const locator = await this.page.getByTestId(testIds.canvasLayer(index));
     const canvas = await locator.elementHandle();

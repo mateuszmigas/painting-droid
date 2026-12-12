@@ -2,6 +2,7 @@ import type { IconType } from "@/components/icons/icon";
 import { getTranslations } from "@/translations";
 import { ImageProcessor } from "@/utils/imageProcessor";
 import { spreadOmitKeys } from "@/utils/object";
+import { eraseCapturedArea } from "@/utils/shapeRasterizer";
 import type { CanvasAction } from "./action";
 import type { CanvasActionContext } from "./context";
 
@@ -29,10 +30,7 @@ export const createCanvasAction = async (
   }
 
   const newLayerData = await ImageProcessor.fromCompressedData(layerData)
-    .useContext(async (context) => {
-      const { x, y, width, height } = activeShape.boundingBox;
-      context.clearRect(x, y, width, height);
-    })
+    .useContext((context) => eraseCapturedArea(context, activeShape))
     .toCompressedData();
 
   const capturedData = {

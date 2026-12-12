@@ -7,7 +7,7 @@ import {
 import { memo, useEffect } from "react";
 import { useCommandService } from "@/contexts/commandService";
 import { useWorkspacesStore } from "@/store";
-import { keyGestureToAccelerator } from "@/utils/keyGesture";
+import { hasCommandModifier, keyGestureToAccelerator } from "@/utils/keyGesture";
 import type { MenuItem } from "@/utils/menuItem";
 import { handleMenuItemAction } from "@/utils/menuItemAction";
 import { createMenuBarDefinition } from "./menuBarDefinition";
@@ -25,7 +25,9 @@ const mapMenuItemToNative = async (item: MenuItem) => {
     case "leaf": {
       return NativeMenuItem.new({
         text: item.label,
-        accelerator: item.keyGesture ? keyGestureToAccelerator(item.keyGesture) : undefined,
+        // native accelerators also fire in text inputs, so plain keys are left to the global keyboard handler
+        accelerator:
+          item.keyGesture && hasCommandModifier(item.keyGesture) ? keyGestureToAccelerator(item.keyGesture) : undefined,
         enabled: !item.disabled,
         action: () => handleMenuItemAction(item.action),
       });

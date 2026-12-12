@@ -77,6 +77,7 @@ export const createMenuBarDefinition = (
         { type: "separator" },
         itemFromCommand("copyImage", executeCommand),
         itemFromCommand("pasteImage", executeCommand),
+        itemFromCommand("clearSelectedArea", executeCommand),
       ],
     },
     {
