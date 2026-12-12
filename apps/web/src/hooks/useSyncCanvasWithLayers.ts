@@ -2,32 +2,34 @@ import { type RefObject, useEffect, useRef } from "react";
 import type { CanvasLayer } from "@/canvas/canvasState";
 import { useCanvasContextStore } from "@/contexts/canvasContextStore";
 import { features } from "@/features";
-import { clearContext } from "@/utils/canvas";
+import { replaceContextContent, syncWithCapture } from "@/utils/canvas";
 import type { CanvasBitmapContext } from "@/utils/common";
 
-const restoreLayers = async (contextStack: CanvasBitmapContext[], layers: CanvasLayer[]) => {
-  //run all operations together to avoid flickering
-  const canvasOperations: (() => void)[] = [];
+const restoreLayers = async (
+  contextStack: CanvasBitmapContext[],
+  layers: CanvasLayer[],
+  isCancelled: () => boolean,
+) => {
+  const canvasOperations = await Promise.all(
+    layers.map(async ({ visible, data }, index) => {
+      const context = contextStack[index];
+      if (visible && data && syncWithCapture(context, data)) {
+        return () => {};
+      }
+      const image = visible && data ? await createImageBitmap(data) : null;
+      return () => replaceContextContent(context, image);
+    }),
+  );
 
-  for (let i = 0; i < layers.length; i++) {
-    const layer = layers[i];
-    const context = contextStack[i];
-
-    if (layer.visible && layer.data) {
-      const image = await createImageBitmap(layer.data);
-      const { width, height } = image;
-      canvasOperations.push(() => {
-        context.clearRect(0, 0, width, height);
-        context.drawImage(image, 0, 0, width, height);
-      });
-    } else {
-      canvasOperations.push(() => clearContext(context));
-    }
+  if (isCancelled()) {
+    return false;
   }
 
+  //run all operations together to avoid flickering
   for (const operation of canvasOperations) {
     operation();
   }
+  return true;
 };
 
 export const useSyncCanvasWithLayers = (
@@ -53,6 +55,13 @@ export const useSyncCanvasWithLayers = (
       return contextsMap.current.get(element)!;
     });
 
-    restoreLayers(stackContexts, layers).then(() => setBitmapContext(stackContexts[activeLayerIndex]));
+    let isCancelled = false;
+    restoreLayers(stackContexts, layers, () => isCancelled).then(
+      (restored) => restored && setBitmapContext(stackContexts[activeLayerIndex]),
+    );
+
+    return () => {
+      isCancelled = true;
+    };
   }, [layers, activeLayerIndex, canvasStackRef, setBitmapContext]);
 };
