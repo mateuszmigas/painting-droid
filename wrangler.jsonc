@@ -11,6 +11,8 @@
     // Paths without a matching file get index.html with a 200 instead of a 404.
     "not_found_handling": "single-page-application"
   },
+  // Turns on the workers.dev links for PR previews. Set here so a main deploy restores it if it is switched off in the dashboard.
+  "preview_urls": true,
   // Required (even empty) for `wrangler preview`, which Workers Builds runs for non-production branches.
   "previews": {}
 }
