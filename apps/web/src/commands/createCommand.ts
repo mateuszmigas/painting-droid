@@ -11,6 +11,7 @@ export const createCommand = <
   execute: C;
   icon?: IconType;
   defaultKeyGesture?: KeyGesture;
+  alternativeKeyGesture?: KeyGesture;
   config: {
     showInPalette: boolean;
   };

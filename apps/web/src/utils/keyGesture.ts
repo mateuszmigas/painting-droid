@@ -32,6 +32,8 @@ export const createKeyGesture = (input: {
   alt: input.alt || false,
 });
 
+export const hasCommandModifier = (keyGesture: KeyGesture) => keyGesture.ctrl || keyGesture.meta || keyGesture.alt;
+
 export const keyGestureToString = (keyGesture: KeyGesture) =>
   [
     ...Array.from(

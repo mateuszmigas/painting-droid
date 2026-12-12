@@ -54,3 +54,29 @@ export const rasterizeShape = async (context: CanvasBitmapContext, shape: Canvas
       assertNever(shape);
   }
 };
+
+export const eraseCapturedArea = async (context: CanvasBitmapContext, shape: CanvasShape) => {
+  if (shape.type !== "captured-area") {
+    const { x, y, width, height } = shape.boundingBox;
+    context.clearRect(x, y, width, height);
+    return;
+  }
+
+  // captured-area can have any shape, so only the pixels it contains are erased, not the whole bounding box
+  const maskContext = await ImageProcessor.fromCompressedData(shape.capturedArea.data)
+    .useContext(async (context) => {
+      const { width, height } = context.canvas;
+      const imageData = context.getImageData(0, 0, width, height);
+      for (let i = 3; i < imageData.data.length; i += 4) {
+        // semi-transparent pixels have to be erased completely
+        imageData.data[i] = imageData.data[i] > 0 ? 255 : 0;
+      }
+      context.putImageData(imageData, 0, 0);
+    })
+    .toContext();
+
+  context.save();
+  context.globalCompositeOperation = "destination-out";
+  drawTransformedImage(context, shape.boundingBox, maskContext.canvas);
+  context.restore();
+};
