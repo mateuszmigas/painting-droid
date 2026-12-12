@@ -101,5 +101,6 @@ export const brushDrawToolMetadata = createCanvasToolMetadata({
   name: translations.name,
   icon: "brush",
   settingsSchema,
+  sizeSettingKey: "size",
   create: (context) => new BrushDrawTool(context.bitmap, context.vector),
 });

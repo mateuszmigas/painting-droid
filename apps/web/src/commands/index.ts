@@ -6,11 +6,13 @@ import { command as closeActiveWorkspace } from "./closeActiveWorkspace";
 import { command as copyImage } from "./copyImage";
 import { command as createActiveWorkspace } from "./createActiveWorkspace";
 import { command as cutImage } from "./cutImage";
+import { command as decreaseToolSize } from "./decreaseToolSize";
 import { command as dropFile } from "./dropFile";
 import { command as duplicateLayer } from "./duplicateLayer";
 import { command as editWorkspace } from "./editWorkspace";
 import { command as fitCanvasToWindow } from "./fitCanvasToWindow";
 import { command as hideLayer } from "./hideLayer";
+import { command as increaseToolSize } from "./increaseToolSize";
 import { command as mergeLayerDown } from "./mergeLayerDown";
 import { command as moveLayerDown } from "./moveLayerDown";
 import { command as moveLayerUp } from "./moveLayerUp";
@@ -52,6 +54,8 @@ export const commands = {
   redoCanvasAction,
   clearActiveWorkspace,
   selectTool,
+  decreaseToolSize,
+  increaseToolSize,
   openAdjustmentsPopup,
   addLayer,
   removeLayer,

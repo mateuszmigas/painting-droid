@@ -25,5 +25,7 @@ export type Key =
   | "B"
   | "N"
   | "M"
+  | "["
+  | "]"
   | "DELETE"
   | "BACKSPACE";

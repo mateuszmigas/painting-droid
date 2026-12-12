@@ -58,10 +58,16 @@ const mapCodeToKey = (code: string): Key => {
   return code.toUpperCase() as Key;
 };
 
-export const eventToKeyGesture = (e: KeyboardEvent | React.KeyboardEvent<Element>): KeyGesture => ({
-  key: mapCodeToKey(e.key),
-  alt: e.altKey,
-  shift: e.shiftKey,
-  meta: e.metaKey,
-  ctrl: e.ctrlKey,
-});
+const isSymbolKey = (key: Key) => key === "[" || key === "]";
+
+export const eventToKeyGesture = (e: KeyboardEvent | React.KeyboardEvent<Element>): KeyGesture => {
+  const key = mapCodeToKey(e.key);
+
+  if (isSymbolKey(key)) {
+    // Many layouts need a modifier to type these, e.g. German uses AltGr+8 (reported as Ctrl+Alt on Windows)
+    // and Option+5 on macOS. Those modifiers are part of typing the character, not of the gesture.
+    return { key, alt: false, shift: false, meta: e.metaKey, ctrl: e.ctrlKey && !e.altKey };
+  }
+
+  return { key, alt: e.altKey, shift: e.shiftKey, meta: e.metaKey, ctrl: e.ctrlKey };
+};

@@ -17,8 +17,24 @@ export const useCanvasTool = (
 ) => {
   const toolRef = useRef<CanvasTool<unknown> | null>(null);
   const previousToolId = useRef<CanvasToolId | null>(null);
+  const isDrawingRef = useRef(false);
+  const pendingSettingsRef = useRef<Record<string, unknown> | null>(null);
+  const hoverPositionRef = useRef<Position | null>(null);
   const toolHandlers = useCanvasToolHandlers();
   const screenToCanvasConverterStable = useStableCallback(screenToCanvasConverter);
+
+  const configureTool = useStableCallback((settings: Record<string, unknown>) => {
+    toolRef.current?.configure(settings);
+
+    // Redraw the tool cursor, settings can change without moving the pointer
+    if (hoverPositionRef.current) {
+      toolRef.current?.processEvent({
+        type: "pointerMove",
+        canvasPosition: screenToCanvasConverterStable(hoverPositionRef.current),
+        screenPosition: hoverPositionRef.current,
+      });
+    }
+  });
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: toolSettings is handled in next useEffect
   useEffect(() => {
@@ -50,6 +66,7 @@ export const useCanvasTool = (
         if (toolHandlers.getActiveShape()) {
           toolHandlers.resolveActiveShape();
         } else {
+          isDrawingRef.current = true;
           drawTool.processEvent({
             type: "pointerDown",
             canvasPosition,
@@ -60,6 +77,7 @@ export const useCanvasTool = (
     };
 
     const onPointerMove = (screenPosition: Position) => {
+      hoverPositionRef.current = screenPosition;
       const canvasPosition = screenToCanvasConverterStable(screenPosition);
 
       if (shapeTransformTool.isTransforming()) {
@@ -88,9 +106,16 @@ export const useCanvasTool = (
           screenPosition,
         });
       }
+
+      isDrawingRef.current = false;
+      if (pendingSettingsRef.current) {
+        configureTool(pendingSettingsRef.current);
+        pendingSettingsRef.current = null;
+      }
     };
 
     const onPointerLeave = () => {
+      hoverPositionRef.current = null;
       if (!shapeTransformTool.isTransforming()) {
         drawTool.processEvent({ type: "pointerLeave" });
       }
@@ -118,6 +143,8 @@ export const useCanvasTool = (
 
     return () => {
       reset();
+      isDrawingRef.current = false;
+      pendingSettingsRef.current = null;
       document.removeEventListener("keydown", keyDownHandler);
       unsubscribeManipulationEvents();
     };
@@ -125,8 +152,13 @@ export const useCanvasTool = (
 
   useEffect(() => {
     if (toolId === previousToolId.current) {
-      toolRef.current?.configure(toolSettings);
+      // Settings changed during a stroke (e.g. with a shortcut) apply to the next one
+      if (isDrawingRef.current) {
+        pendingSettingsRef.current = toolSettings;
+      } else {
+        configureTool(toolSettings);
+      }
     }
     previousToolId.current = toolId;
-  }, [toolSettings, toolId]);
+  }, [toolSettings, toolId, configureTool]);
 };

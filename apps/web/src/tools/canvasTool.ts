@@ -3,11 +3,17 @@ import type { IconType } from "@/components/icons/icon";
 import type { CanvasBitmapContext, CanvasVectorContext, Position } from "@/utils/common";
 import type { CustomFieldsSchema, CustomFieldsSchemaAsValues } from "@/utils/customFieldsSchema";
 
+type OptionNumberKey<TSchema extends CustomFieldsSchema> = {
+  [K in keyof TSchema & string]: TSchema[K]["type"] extends "option-number" ? K : never;
+}[keyof TSchema & string];
+
 type CanvasToolMetadata<TSchema extends CustomFieldsSchema> = {
   id: string;
   name: string;
   icon: IconType;
   settingsSchema: TSchema;
+  /** Setting changed by the increase/decrease tool size commands */
+  sizeSettingKey?: OptionNumberKey<TSchema>;
   create: (context: {
     bitmap: CanvasBitmapContext;
     vector: CanvasVectorContext;

@@ -99,5 +99,6 @@ export const eraserDrawToolMetadata = createCanvasToolMetadata({
   name: translations.name,
   icon: "eraser",
   settingsSchema,
+  sizeSettingKey: "size",
   create: (context) => new EraserDrawTool(context.bitmap, context.vector),
 });

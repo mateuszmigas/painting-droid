@@ -119,5 +119,6 @@ export const sprayDrawToolMetadata = createCanvasToolMetadata({
   name: translations.name,
   icon: "spray-can",
   settingsSchema,
+  sizeSettingKey: "range",
   create: (context) => new SprayDrawTool(context.bitmap, context.vector),
 });
