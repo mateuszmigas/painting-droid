@@ -32,8 +32,11 @@ jobs:
       - name: Install browsers
         run: pnpm --filter @painting-droid/web test:e2e:install-browsers
 
-      - name: Run unit tests, typescript checks and linting
+      - name: Run linting and typescript checks
         run: pnpm validate
+
+      - name: Run unit tests
+        run: pnpm --filter @painting-droid/web test:unit
 
       - name: Run e2e tests
         run: pnpm --filter @painting-droid/web test:e2e
