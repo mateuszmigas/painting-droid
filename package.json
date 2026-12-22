@@ -27,5 +27,14 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "wrangler": "4.173.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "^0.35.5",
+      "tar": "^8.1.12"
+    },
+    "neverBuiltDependencies": [
+      "onnxruntime-node"
+    ]
   }
 }

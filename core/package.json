@@ -4,8 +4,5 @@
     "build": "wasm-pack build --target web --out-name core && pnpm copy",
     "validate": "cargo test",
     "copy": "node copy.js"
-  },
-  "devDependencies": {
-    "wasm-pack": "^0.15.1"
   }
 }
