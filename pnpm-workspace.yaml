@@ -7,5 +7,13 @@ allowBuilds:
   onnxruntime-node: false
   protobufjs: true
   sharp: true
-  wasm-pack: true
   workerd: true
+
+# Security overrides for transitive deps (Dependabot alerts). Keep in sync with
+# "pnpm.overrides" in the root package.json, which pnpm 9 (CI) reads instead.
+# sharp: pulled in by @huggingface/transformers 3 (Node only, not in the web bundle) and miniflare.
+# tar: pulled in by onnxruntime-node (via @huggingface/transformers 3), only for its install script,
+# which never runs here (see onnxruntime-node above and "neverBuiltDependencies" in package.json).
+overrides:
+  sharp: ^0.35.5
+  tar: ^8.1.12

@@ -77,6 +77,13 @@ Painting Droid is an AI-powered cross-platform painting app inspired by the lege
 3. Install the dependencies using `pnpm install`
 4. Run the app using `pnpm dev:desktop`
 
+### Core (Rust/WASM)
+
+The compiled core is committed to `apps/web/src/wasm/core`, so you only need this when you change `core/src`.
+
+1. Install [Rust](https://www.rust-lang.org/tools/install) and [wasm-pack](https://github.com/wasm-bindgen/wasm-pack) (`cargo install wasm-pack`)
+2. Build it using `pnpm build:core`
+
 
 ## Roadmap
 
