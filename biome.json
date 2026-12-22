@@ -9,7 +9,13 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["apps/web/src/**", "apps/desktop/src/**", "!apps/web/src/wasm/core", "!**/*.solid.tsx"]
+    "includes": [
+      "apps/web/src/**",
+      "apps/web/worker/**",
+      "apps/desktop/src/**",
+      "!apps/web/src/wasm/core",
+      "!**/*.solid.tsx"
+    ]
   },
   "linter": {
     "enabled": true,
