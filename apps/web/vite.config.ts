@@ -6,6 +6,14 @@ import packageJson from "../../package.json" with { type: "json" };
 
 const isDesktop = "TAURI_ENV_PLATFORM" in process.env;
 
+// Cloudflare Workers Builds (which sets WORKERS_CI) builds the site that the painting-droid Worker serves, and that
+// Worker also hosts the Demo API, so those builds call it on their own origin: production and each PR preview use
+// their own Worker. Other builds (desktop, Docker) keep the absolute URL from .env.production.
+// Vite gives variables already in process.env priority over .env files.
+if (process.env.WORKERS_CI && !process.env.VITE_DEMO_API_URL) {
+  process.env.VITE_DEMO_API_URL = "/api/generate";
+}
+
 const configureResponse = () => {
   return {
     name: "configure-response-headers",
@@ -51,6 +59,6 @@ export default defineConfig(async (configEnv) => ({
     },
   },
   test: {
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx", "worker/**/*.test.ts"],
   },
 }));

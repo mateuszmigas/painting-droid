@@ -1,18 +1,31 @@
 // Cloudflare Workers config for the web app (paintingdroid.com).
-// Static assets only: there is no Worker script, Cloudflare serves the Vite build output directly.
+// Cloudflare serves the Vite build output as static assets. The Worker script (apps/web/worker) only handles
+// /api/* (the Demo model's text-to-image API) and requests that match no asset.
 // Workers Builds runs from the repo root: build with `pnpm build:web`, deploy with `npx wrangler deploy`.
-// Response headers live in apps/web/public/_headers (copied into the build output by Vite).
+// Response headers for static assets live in apps/web/public/_headers (copied into the build output by Vite).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "painting-droid",
+  "main": "./apps/web/worker/index.ts",
   "compatibility_date": "2026-12-08",
   "assets": {
     "directory": "./apps/web/dist",
+    "binding": "ASSETS",
     // Paths without a matching file get index.html with a 200 instead of a 404.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Send API calls to the Worker script, never to the SPA fallback.
+    "run_worker_first": ["/api/*"]
   },
+  // The Demo API bundles its sample images as binary modules.
+  "rules": [{ "type": "Data", "globs": ["**/*.png"], "fallthrough": false }],
+  // Demo API abuse protection, same as the old Vercel API: 5 requests per client IP every 10 seconds.
+  // namespace_id is any number you pick per account; it needs no setup in the dashboard.
+  "ratelimits": [{ "name": "DEMO_API_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 10 } }],
   // Turns on the workers.dev links for PR previews. Set here so a main deploy restores it if it is switched off in the dashboard.
   "preview_urls": true,
-  // Required (even empty) for `wrangler preview`, which Workers Builds runs for non-production branches.
-  "previews": {}
+  // Used by `wrangler preview`, which Workers Builds runs for non-production branches.
+  // Bindings are not inherited from the top level, so previews declare their own rate limiter (with its own counters).
+  "previews": {
+    "ratelimits": [{ "name": "DEMO_API_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 10 } }]
+  }
 }

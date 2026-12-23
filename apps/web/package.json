@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "check-types": "tsc --noEmit",
+    "check-types": "tsc --noEmit && tsc --noEmit -p worker",
     "check-types:watch": "tsc --noEmit --watch",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest watch",
