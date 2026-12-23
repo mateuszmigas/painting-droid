@@ -2,7 +2,7 @@
 
 ## Browser
 
-Go to [https://painting-droid-web.vercel.app](https://painting-droid-web.vercel.app/)
+Go to [https://paintingdroid.com](https://paintingdroid.com)
 
 Supported desktop browsers:
 

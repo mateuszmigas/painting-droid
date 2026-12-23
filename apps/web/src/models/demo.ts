@@ -53,6 +53,6 @@ export const model = {
   type: "demo",
   defaultName: "Demo",
   predefined: true,
-  url: "https://painting-droid-web.vercel.app",
+  url: "https://paintingdroid.com",
   textToImage,
 } as const satisfies TextToImageModel;
